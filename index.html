@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>50 States Funny Facts Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { text-align: center; }
+        .question { margin-bottom: 20px; }
+        .buttons { margin-top: 10px; }
+        button { margin-right: 10px; }
+        #score { font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>50 States Funny Facts Quiz</h1>
+    <div id="quiz"></div>
+    <div id="score">Score: 0</div>
+    <script>
+        const quizData = [('Alabama: The first successful heart transplant operation took place at the University of Alabama in 1967.', True), ('Alaska: Alaska has the longest coastline in the U.S., greater than all other states combined.', True), ('Arizona: Tucson has the most telescopes in the world.', True), ('Arkansas: Arkansas is home to the only active diamond mine in the U.S.', True), ("California: The world's oldest living things are found in California, including a 3,500-year-old tree.", True), ('Colorado: Denver refused to host the Winter Olympics in 1976.', True), ('Connecticut: The first American cookbook was published in Hartford in 1796.', True), ('Delaware: Bob Marley lived in Delaware from 1965 to 1977.', True), ('Florida: South Florida is the only place in the world where crocodiles and alligators coexist in the wild.', True), ('Georgia: Gainesville, Georgia, made it illegal to eat fried chicken with a fork.', True), ('Hawaii: Hawaii has the only royal palace in the U.S.', True), ('Idaho: Idaho has the longest main street in America at 33 miles.', True), ('Illinois: The Ice Cream Sundae was invented in Illinois.', True), ("Indiana: Indiana has the largest children's museum in the world.", True), ('Iowa: Iowa has the steepest railroad in the U.S. with a 60° incline.', True), ('Kansas: Helium was discovered at the University of Kansas in 1905.', True), ("Kentucky: Kentucky is home to the world's longest cave system.", True), ("Louisiana: Louisiana produces 98% of the world's crayfish.", True), ('Maine: West Quoddy Head in Maine is the easternmost point in the U.S.', True), ('Maryland: The first umbrella factory in the U.S. was in Baltimore.', True), ('Massachusetts: The first World Series was played in Massachusetts in 1903.', True), ('Michigan: Michigan has the largest freshwater sand dune in the world.', True), ('Minnesota: The oldest rock in the world was found in Minnesota.', True), ('Mississippi: Coca-Cola was first bottled in Mississippi in 1894.', True), ('Missouri: The Gateway Arch is the tallest national monument in the U.S.', True), ('Montana: Grasshopper Glacier in Montana contains frozen grasshoppers.', True), ('Nebraska: Nebraska has the only roller skating museum in the world.', True), ('Nevada: Nevada is the driest state in the U.S.', True), ('New Hampshire: Artificial rain was first used in New Hampshire in 1947.', True), ('New Jersey: The first drive-in movie theater was built in New Jersey in 1933.', True), ('New Mexico: Smokey Bear was buried in New Mexico.', True), ('New York: George Washington was inaugurated in New York City.', True), ('North Carolina: The Wright brothers made their first flight in North Carolina.', True), ('North Dakota: North Dakota is the geographic center of North America.', True), ('Ohio: The first electric traffic lights were installed in Cleveland, Ohio.', True), ('Oklahoma: The first parking meter was installed in Oklahoma City in 1935.', True), ("Oregon: Oregon has the world's smallest park at 452 square inches.", True), ('Pennsylvania: The Liberty Bell is located in Pennsylvania.', True), ('Rhode Island: Rhode Island is home to the oldest water-themed amusement park in the U.S.', True), ('South Carolina: The first tea farm in the U.S. was created in South Carolina.', True), ("South Dakota: South Dakota has the world's largest indoor warmwater pool.", True), ("Tennessee: Graceland, Elvis Presley's estate, is in Tennessee.", True), ("Texas: NASA's headquarters for piloted space projects is in Houston, Texas.", True), ('Utah: Utah has the largest natural stone bridge in the world.', True), ('Vermont: Vermont produces the most maple syrup in the U.S.', True), ('Virginia: Virginia has the only full-length statue of George Washington.', True), ('Washington: Boeing in Seattle makes aircraft and spacecraft.', True), ("West Virginia: Most of the country's glass marbles are made around Parkersburg, West Virginia.", True), ('Wisconsin: The typewriter was invented in Milwaukee, Wisconsin.', True), ('Wyoming: Yellowstone National Park in Wyoming is the first national park in the world.', True)];
+        let score = 0;
+        let currentQuestion = 0;
+
+        function loadQuestion() {
+            if (currentQuestion >= quizData.length) {
+                document.getElementById("quiz").innerHTML = "<h2>Quiz Completed!</h2>";
+                return;
+            }
+            const [question, answer] = quizData[currentQuestion];
+            document.getElementById("quiz").innerHTML = `
+                <div class="question"><strong>Q${currentQuestion + 1}:</strong> ${question}</div>
+                <div class="buttons">
+                    <button onclick="checkAnswer(true)">True</button>
+                    <button onclick="checkAnswer(false)">False</button>
+                </div>
+            `;
+        }
+
+        function checkAnswer(userAnswer) {
+            const correctAnswer = quizData[currentQuestion][1];
+            if (userAnswer === correctAnswer) {
+                score++;
+            }
+            document.getElementById("score").innerText = "Score: " + score;
+            currentQuestion++;
+            loadQuestion();
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
